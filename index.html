@@ -8,13 +8,14 @@
     <link rel="icon" type="image/png" href="https://www.datocms-assets.com/129288/1734105343-homepage_header.png">
     <link rel="stylesheet" href="style.css">
    <style>
-       .tilted-side {
-      float: right;              /* Moves image to the right side (use 'left' for left side) */
-      transform: rotate(5deg);   /* Tilts clockwise (use '-5deg' to tilt counter-clockwise) */
-      margin: 15px 0 15px 25px;  /* Adds space around the image so text doesn't touch it */
-      width: 250px;              /* Sets image size */
-      border-radius: 8px;        /* Optional: rounds the corners slightly */
-    }
+    .tilted-side {
+  position: absolute;        /* Stops it from pushing your games or text around */
+  top: 120px;                /* Distance from the top of the page (adjust as needed) */
+  right: 30px;               /* Distance from the right edge of the screen */
+  transform: rotate(5deg);   /* Keeps your slight tilt */
+  width: 220px;              /* Adjust size as needed */
+  pointer-events: none;      /* Lets users click through it if it overlaps a game card */
+}
    </style>
 </head>
 <body>

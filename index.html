@@ -10,10 +10,11 @@
    <style>
     .tilted-side {
   position: absolute;        /* Stops it from pushing your games or text around */
-  top: 120px;                /* Distance from the top of the page (adjust as needed) */
+  top: -120px;                /* Distance from the top of the page (adjust as needed) */
   right: 30px;               /* Distance from the right edge of the screen */
   transform: rotate(5deg);   /* Keeps your slight tilt */
-  width: 220px;              /* Adjust size as needed */
+  width: 220px;  
+  z-index: 0;                /* Places it behind your content, above the body background */
   pointer-events: none;      /* Lets users click through it if it overlaps a game card */
 }
    </style>
@@ -38,11 +39,11 @@
         <h2>My bad guys the budget was low</h2>
    <img src="https://www.citypng.com/public/uploads/preview/christmas-decoration-holiday-santa-garland-ornament-704081695054766qguebq5xpn.png?v=2026072716" alt="Christmas" class="tilted-side">
             <br>
-            <p style="text-align: center; color: red;">Penguins, penguins, penguins! Ever thought a website just all about penguins?
+            <p style="text-align: center; color: red; z-index: 1;">Penguins, penguins, penguins! Ever thought a website just all about penguins?
             Well, this is the place to explore all things penguin-related ~ish..
             </p>
 
-        <h2 style="color: red;">All Games</h2>
+        <h2 style="color: red; z-index: 1;">All Games</h2>
 
         <!-- This is the empty box that JavaScript will automatically fill up with games -->
         <div class="game-container" id="homepage-games-grid"></div>

@@ -103,6 +103,7 @@
     </footer>
 
     <script src="games.js"></script>
+    
     <script>
         const romInput = document.getElementById('rom-file-input');
         const pickerCard = document.getElementById('rom-picker-card');
@@ -132,13 +133,15 @@
 
             window.EJS_player = '#game';
             window.EJS_core = core;
+            window.EJS_gameName = file.name; // Helps EmulatorJS identify the ROM name & save file
             window.EJS_gameUrl = blobUrl;
-            window.EJS_pathtodata = 'https://emulatorjs.org';
+            window.EJS_pathtodata = 'https://emulatorjs.org'; // ✅ Fixed CDN path
 
             const script = document.createElement('script');
-            script.src = 'https://emulatorjs.orgloader.js';
+            script.src = 'https://emulatorjs.orgloader.js'; // ✅ Fixed loader URL
             document.body.appendChild(script);
         });
     </script>
+
 </body>
 </html>

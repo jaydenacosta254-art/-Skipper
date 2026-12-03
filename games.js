@@ -14,6 +14,8 @@ const masterGamesList = [
     { name: "Eaglercraft 1.5.2", url: "https://gnhustgames.org/eaglercraft-source/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGoaDk2SSBvjkwZErZeLoL3nub24VJWT9hrmrMRIEo4A&s=10" },
     { name: "Doom", url: "https://dosdeck.com/game/doom", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqO_MS3eZB1W2YWSqLN7lewya9rCK23uwLqgc9MeN8_I8NNSzoeCvzEQxORemhFXS7zhJVngcmeQqCIfgWne82Y-h-gzrGnQxUnm9ChqKWfMIEcfo&s&ec=122259001" },
     { name: "Drive Mad", url: "https://szhong.4399.com/4399swf//upload_swf/ftp40/liuxinyu/20220928/1/index.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl3ot-MlP_7m7yXX4E5EvKVZhveXDiyOgP-QTY_6CDlg&s=10"},
+    { name: "Google Snake", url: "https://freeonlinegames.github.io/google-snake.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvls9jzCl8WyHHtC87oSvULLnyKpspfNxROQ9d_lleNdv4rihlzifHMw5u&s=10" },
+    { name: "Bit Life (No img yet)", url: "https://ubg365.github.io/bitlife-life-simulator/play.html", image: "https://gameimage.com" },
 ];
 
 

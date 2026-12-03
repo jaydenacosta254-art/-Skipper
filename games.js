@@ -13,6 +13,7 @@ const masterGamesList = [
     { name: "Crossy Road", url: "https://tataedu23.github.io/g20/class-402/", image: "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=314,height=314,fit=cover,f=auto/76fc1b000203faf71b77a75b10022142/crossy-road-logo.png" },
     { name: "Eaglercraft 1.5.2", url: "https://gnhustgames.org/eaglercraft-source/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGoaDk2SSBvjkwZErZeLoL3nub24VJWT9hrmrMRIEo4A&s=10" },
     { name: "Doom", url: "https://dosdeck.com/game/doom", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqO_MS3eZB1W2YWSqLN7lewya9rCK23uwLqgc9MeN8_I8NNSzoeCvzEQxORemhFXS7zhJVngcmeQqCIfgWne82Y-h-gzrGnQxUnm9ChqKWfMIEcfo&s&ec=122259001" },
+    { name: "Drive Mad", url: "https://szhong.4399.com/4399swf//upload_swf/ftp40/liuxinyu/20220928/1/index.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl3ot-MlP_7m7yXX4E5EvKVZhveXDiyOgP-QTY_6CDlg&s=10"},
 ];
 
 

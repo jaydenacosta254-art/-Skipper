@@ -41,6 +41,11 @@ if (navbar) {
     suggestLink.href = 'https://forms.gle/96Vhd8dUhSae7YqaA';
     suggestLink.target = '_blank';
     leftGroup.appendChild(suggestLink);
+        const romsLink = document.createElement('a');
+    romsLink.className = 'nav-item';
+    romsLink.textContent = '🕹️ ROMs';
+    romsLink.href = 'roms.html';
+    leftGroup.appendChild(romsLink);
 
     navbar.appendChild(leftGroup);
 

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROMs | Skipper's Arcade</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .rom-hub {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .rom-box {
+            background-color: #181820;
+            border: 2px solid #2f2f3b;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+        .rom-box h1 {
+            margin: 0 0 10px 0;
+            font-size: 26px;
+            color: #4fc3f7;
+        }
+        .rom-box p {
+            color: #b0b0c0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .rom-upload-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4fc3f7, #a855f7);
+            color: #121214;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .rom-upload-btn:hover {
+            transform: scale(1.05);
+        }
+        .supported-tags {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #808095;
+        }
+        #emulator-stage {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            height: calc(100vh - 150px);
+            max-height: 620px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #2f2f3b;
+            background-color: #000;
+        }
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="arcade-navbar">
+            <a href="index.html" class="nav-brand">Skipper's Arcade</a>
+        </nav>
+    </header>
+
+    <main class="rom-hub">
+        <div class="rom-box" id="rom-picker-card">
+            <h1>🕹️ ROM Games</h1>
+            <p>Select a retro game file (.nes, .sfc, .gba, .gb, or .n64) from your device to play it directly in your browser.</p>
+            <label class="rom-upload-btn">
+                📂 Load ROM File
+                <input type="file" id="rom-file-input" accept=".nes,.sfc,.smc,.gba,.gb,.gbc,.n64,.z64" style="display: none;">
+            </label>
+            <div class="supported-tags">Supported: NES • SNES • Game Boy / GBA • Nintendo 64</div>
+        </div>
+
+        <div id="emulator-stage">
+            <div id="game"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Skipper's Arcade. All rights reserved.</p>
+    </footer>
+
+    <script src="games.js"></script>
+    <script>
+        const romInput = document.getElementById('rom-file-input');
+        const pickerCard = document.getElementById('rom-picker-card');
+        const emulatorStage = document.getElementById('emulator-stage');
+
+        const coreMap = {
+            'nes': 'nes',
+            'sfc': 'snes',
+            'smc': 'snes',
+            'gba': 'gba',
+            'gb': 'gb',
+            'gbc': 'gb',
+            'n64': 'n64',
+            'z64': 'n64'
+        };
+
+        romInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const ext = file.name.split('.').pop().toLowerCase();
+            const core = coreMap[ext] || 'nes';
+            const blobUrl = URL.createObjectURL(file);
+
+            pickerCard.style.display = 'none';
+            emulatorStage.style.display = 'block';
+
+            window.EJS_player = '#game';
+            window.EJS_core = core;
+            window.EJS_gameUrl = blobUrl;
+            window.EJS_pathtodata = 'https://emulatorjs.org';
+
+            const script = document.createElement('script');
+            script.src = 'https://emulatorjs.orgloader.js';
+            document.body.appendChild(script);
+        });
+    </script>
+</body>
+</html>

@@ -180,6 +180,8 @@ if (navbar) {
 // Example on how to add new updates to the siteUpdates array
 // Simply add this, "Example update message" to the siteUpdates array
 const siteUpdates = [
+    "Dec 3: A new game has been added it is called Drive Mad.",
+    "Dec 2:  I've added the ROM games but you have to upload them.",
     "Dec 1: Added a Christmas background color (PLEASE start reccomending stuff I'm starting to run out of ideas!)",
     "Nov 24: Added a Gta styled loading screen for every game.",
     "Nov 14: Added a easter egg to the search bar aswell (Hint: look closely at the left part of the search bar).",

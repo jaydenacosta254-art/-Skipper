@@ -15,7 +15,13 @@ const masterGamesList = [
     { name: "Doom", url: "https://dosdeck.com/game/doom", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqO_MS3eZB1W2YWSqLN7lewya9rCK23uwLqgc9MeN8_I8NNSzoeCvzEQxORemhFXS7zhJVngcmeQqCIfgWne82Y-h-gzrGnQxUnm9ChqKWfMIEcfo&s&ec=122259001" },
     { name: "Drive Mad", url: "https://szhong.4399.com/4399swf//upload_swf/ftp40/liuxinyu/20220928/1/index.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl3ot-MlP_7m7yXX4E5EvKVZhveXDiyOgP-QTY_6CDlg&s=10"},
     { name: "Google Snake", url: "https://freeonlinegames.github.io/google-snake.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvls9jzCl8WyHHtC87oSvULLnyKpspfNxROQ9d_lleNdv4rihlzifHMw5u&s=10" },
-    { name: "Bit Life (No img yet)", url: "https://ubg365.github.io/bitlife-life-simulator/play.html", image: "https://gameimage.com" },
+    { name: "Bit Life", url: "https://ubg365.github.io/bitlife-life-simulator/play.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfSn3HaqMyZdWnYoqqOrnQGnQ_6aswcdpy6ok1-9WCkw&s=10" },
+    { name: "Deltarune", url: "https://mollomm1.github.io/test/", image: "https://deltarune.com/assets/images/key-art.gif" },
+    { name: "Undertale", url: "https://jcw87.github.io/c2-sans-fight/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBYPQpPEJU8-N0ZMZSpWuLj4MM7MTvIQj_NU0fQgjNLw&s=10" },
+    { name: "Rooftop Snipers", url: "https://jasongamesdev.github.io/rooftop-snipers/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqt9pcXZChvmkzsSYoICD4efSdBWCE-sgr_ZV_QJ3C1A&s=10" },
+    { name: "Ragdoll Hit", url: "https://jasongamesdev.github.io/ragdoll-hit/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWT6el1UZ5J7KyAWqVy1GGtxZhaxgNYfREVx-nZM6oxg&s=10" },
+    { name: "Infinite Craft", url: "https://infinite-craft.org/infinite-craft/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU3tfEc8_wzwHrcuKtP9Dl1OLTzlcN1-IE6Y0aHYe36A&s" },
+
 ];
 
 

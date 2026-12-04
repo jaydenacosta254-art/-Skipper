@@ -369,17 +369,3 @@ const comingSoonConfig = {
     loadLiveVotes();
 })();
 
-// End of the voting poll logic.
-    // Check if the visitor already voted on this poll
-    updatePollUI(localStorage.getItem(storageKey));
-
-    yesBtn.addEventListener('click', () => {
-        localStorage.setItem(storageKey, 'yes');
-        updatePollUI('yes');
-    });
-
-    noBtn.addEventListener('click', () => {
-        localStorage.setItem(storageKey, 'no');
-        updatePollUI('no');
-    });
-})();

@@ -8,6 +8,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    position: relative;
 }
 
 
@@ -602,7 +603,7 @@ h2 {
     color: #4fc3f7;
 }
 
-/* Easy Updates Bar Styling */
+/* Updates Bar Styling */
 .updates-bar {
     background-color: #16161c;
     border-bottom: 1px solid #292933;
@@ -649,7 +650,6 @@ h2 {
     background-color: #334a55;
     color: #121214;
 }
-/* Lines 544 and lines 668 is all for the search bar and its popup */
 /* Pill Search Bar & Floating 3-Column Results Popup */
 .nav-search-wrapper {
     position: relative;
@@ -963,23 +963,25 @@ h2 {
 /* Will be removed on Dec 26 */
 /* Custom Christmas Pictures on index.html */
 .xmas-pic {
-    position: fixed;
+    position: absolute;
     bottom: 12px;
-    width: 140px; /* Adjust this number to make your pictures bigger or smaller */
+    width: 140px; /* Adjust this number to make the pictures bigger or smaller */
     height: auto;
     pointer-events: none; /* Lets players click right through transparent edges */
     z-index: 900;
 }
 
 .xmas-pic.left-corner {
+    top: 105px;
     left: 16px;
 }
 
 .xmas-pic.right-corner {
+    top:105px;
     right: 16px;
 }
 
-/* Optional: For a picture placed next to your rainbow title */
+/* Optional: For a picture placed next to the rainbow title */
 .title-xmas-pic {
     width: 42px;
     height: 42px;

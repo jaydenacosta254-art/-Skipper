@@ -3,49 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROMs | Skippers Arcade</title>
+    <title>ROMs | Skipper's Arcade</title>
     <link rel="stylesheet" href="style.css">
-    /*favicon*/
-    <link rel="icon" type="image/png" href="https://www.datocms-assets.com/129288/1734105343-homepage_header.png"> 
     <style>
-        .rom-hub {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-        .rom-box {
+        .rom-loader-section {
+            margin: 30px auto 10px auto;
             background-color: #181820;
             border: 2px solid #2f2f3b;
             border-radius: 16px;
-            padding: 32px;
+            padding: 24px;
             max-width: 480px;
-            width: 100%;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
         }
-        .rom-box h1 {
-            margin: 0 0 10px 0;
-            font-size: 26px;
-            color: #3c5c6b;
+        .rom-loader-section h2 {
+            margin: 0 0 8px 0;
+            font-size: 20px;
+            color: #4fc3f7;
         }
-        .rom-box p {
-            color: #454558;
-            font-size: 14px;
-            line-height: 1.5;
-            margin-bottom: 20px;
+        .rom-loader-section p {
+            color: #a0a0b5;
+            font-size: 13px;
+            margin-bottom: 16px;
         }
         .rom-upload-btn {
             display: inline-block;
-            background: linear-gradient(135deg, #a7b8b9, #352742);
+            background: linear-gradient(135deg, #4fc3f7, #a855f7);
             color: #121214;
             font-weight: bold;
-            font-size: 15px;
-            padding: 12px 24px;
-            border-radius: 10px;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: 8px;
             cursor: pointer;
             transition: transform 0.2s ease;
         }
@@ -53,8 +41,8 @@
             transform: scale(1.05);
         }
         .supported-tags {
-            margin-top: 18px;
-            font-size: 12px;
+            margin-top: 12px;
+            font-size: 11px;
             color: #808095;
         }
         #emulator-stage {
@@ -63,6 +51,7 @@
             max-width: 900px;
             height: calc(100vh - 150px);
             max-height: 620px;
+            margin: 20px auto;
             border-radius: 12px;
             overflow: hidden;
             border: 2px solid #2f2f3b;
@@ -82,33 +71,75 @@
         </nav>
     </header>
 
-    <main class="rom-hub">
-        <div class="rom-box" id="rom-picker-card">
-            <h1>🕹️ ROM Games</h1>
-            <p>Included playable ROMs will be added in the near future, possibly on December 4th or 5th.</p>
-            <p>You can find ROM files online or from your own collection.</p>
-            <p>Select a retro game file (.nes, .sfc, .gba, .gb, or .n64) from your device to play it directly in your browser.</p>
+    <main id="roms-main-view">
+        <h1 id="anim">🕹️ ROM Games</h1>
+
+        <!-- Game Cards Grid (Matches index.html style!) -->
+        <div class="game-container" id="rom-sites-grid"></div>
+
+        <!-- Local Custom ROM File Loader -->
+        <div class="rom-loader-section">
+            <h2>📂 Load Your Own ROM File</h2>
+            <p>I've FINALLY added playble ROM games! You have the choice of either playing already available games or uploading your own ROM files.</p>
+            <p>NOTE: You can only get ROM files from websites. Make sure they are not copyrighted. *cough* *cough* WINK WINK (Do wtv idc as long it isnt going to get you introuble) </p>
+            <p>Select a .nes, .sfc, .gba, .gb, or .n64 file from your device to play offline.</p>
             <label class="rom-upload-btn">
-                📂 Load ROM File
+                Choose ROM File
                 <input type="file" id="rom-file-input" accept=".nes,.sfc,.smc,.gba,.gb,.gbc,.n64,.z64" style="display: none;">
             </label>
             <div class="supported-tags">Supported: NES • SNES • Game Boy / GBA • Nintendo 64</div>
         </div>
-
-        <div id="emulator-stage">
-            <div id="game"></div>
-        </div>
     </main>
 
+    <!-- Local Emulator Screen (Hidden unless a user uploads a file) -->
+    <div id="emulator-stage">
+        <div id="game"></div>
+    </div>
+
     <footer>
-        <p style="text-align:center;">© 2026 Skipper's Arcade. All rights reserved.</p>
+        <p class="copyright">© 2026 Skipper's Arcade. All rights reserved.</p>
     </footer>
 
     <script src="games.js"></script>
-
     <script>
+        // ========================================================
+        // 1. ADD YOUR ROM WEBSITES HERE (JUST LIKE games.js!)
+        // ========================================================
+        const romWebsitesList = [
+            {
+                name: "Example ROM Game 1",
+                url: "https://example.com",
+                image: "https://picsum.photos"
+            },
+            {
+                name: "Example ROM Game 2",
+                url: "https://example.com",
+                image: "https://picsum.photos"
+            }
+        ];
+
+        // Automatically builds the exact same cards as index.html
+        const romSitesGrid = document.getElementById('rom-sites-grid');
+        romWebsitesList.forEach(game => {
+            const card = document.createElement('div');
+            card.className = 'game-card';
+            card.onclick = () => {
+                window.location.href = `webdashers.html?game=${encodeURIComponent(game.url)}`;
+            };
+            card.innerHTML = `
+                <img src="${game.image}" alt="${game.name} Cover" class="game-image">
+                <div class="game-overlay">
+                    <h3 class="game-title">${game.name}</h3>
+                </div>
+            `;
+            romSitesGrid.appendChild(card);
+        });
+
+        // ========================================================
+        // 2. LOCAL FILE LOADER (USES YOUR emulator-data/ FOLDER)
+        // ========================================================
         const romInput = document.getElementById('rom-file-input');
-        const pickerCard = document.getElementById('rom-picker-card');
+        const mainView = document.getElementById('roms-main-view');
         const emulatorStage = document.getElementById('emulator-stage');
 
         const coreMap = {
@@ -130,7 +161,7 @@
             const core = coreMap[ext] || 'nes';
             const blobUrl = URL.createObjectURL(file);
 
-            pickerCard.style.display = 'none';
+            mainView.style.display = 'none';
             emulatorStage.style.display = 'block';
 
             window.EJS_player = '#game';
@@ -143,6 +174,5 @@
             document.body.appendChild(script);
         });
     </script>
-
 </body>
 </html>

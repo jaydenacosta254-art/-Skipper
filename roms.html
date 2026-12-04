@@ -103,18 +103,20 @@
     <script src="games.js"></script>
     <script>
         // ========================================================
-        // 1. ADD YOUR ROM WEBSITES HERE (JUST LIKE games.js!)
+        // 1. ADD ROM WEBSITES HERE (JUST LIKE games.js)
         // ========================================================
+        //ROM website: https://cbgamesdev.github.io/chilibowlflash/
+        //put { name: "Game Name", url: "https://gameurl.com", image: "https://gameimage.com" } in the romWebsitesList array to add a new rom website
         const romWebsitesList = [
             {
-                name: "Example ROM Game 1",
-                url: "https://example.com",
-                image: "https://picsum.photos"
+                name: "Mario Kart",
+                url: "https://cbgamesdev.github.io/chilibowlflash/emu/mariokartds.html",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOjoZ0PFfXXJ7FDN4BYUqoE6TbCPS4IB49Annu68EF1Q&s=10"
             },
             {
-                name: "Example ROM Game 2",
-                url: "https://example.com",
-                image: "https://picsum.photos"
+                name: "Mike Tyson's Punch-Out (Boxing Game)",
+                url: "https://cbgamesdev.github.io/chilibowlflash/emu/mtyson.html",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdak2HHt471MJm8l6POZRDRG77YBsRzhxPE1z9mLZPyw&s=10"
             }
         ];
 
@@ -136,7 +138,7 @@
         });
 
         // ========================================================
-        // 2. LOCAL FILE LOADER (USES YOUR emulator-data/ FOLDER)
+        // 2. LOCAL FILE LOADER (USES THE emulator-data/ FOLDER)
         // ========================================================
         const romInput = document.getElementById('rom-file-input');
         const mainView = document.getElementById('roms-main-view');

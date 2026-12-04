@@ -959,3 +959,42 @@ h2 {
     min-height: 14px;
 }
 /* End of "Coming Soon" overlay styles */
+/* Beginning of Christmas styles */
+/* Will be removed on Dec 26 */
+/* Custom Christmas Pictures on index.html */
+.xmas-pic {
+    position: fixed;
+    bottom: 12px;
+    width: 140px; /* Adjust this number to make your pictures bigger or smaller */
+    height: auto;
+    pointer-events: none; /* Lets players click right through transparent edges */
+    z-index: 900;
+}
+
+.xmas-pic.left-corner {
+    left: 16px;
+}
+
+.xmas-pic.right-corner {
+    right: 16px;
+}
+
+/* Optional: For a picture placed next to your rainbow title */
+.title-xmas-pic {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin: 0 8px;
+}
+
+/* Hide corner pictures on small phone screens so they don't cover game cards */
+@media (max-width: 750px) {
+    .xmas-pic {
+        display: none;
+    }
+}
+
+/*End of Christmas Overlay */
+
+/* 1000 Lines of code!!! */

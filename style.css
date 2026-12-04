@@ -801,7 +801,7 @@ h2 {
     right: 0;
     top: 50%;
     transform: translateY(-50%);
-    background: linear-gradient(135deg, #4fc3f7, #a855f7);
+    background: linear-gradient(135deg, #435a64, #546e66);
     color: #121214;
     font-weight: 900;
     font-size: 13px;
@@ -828,8 +828,8 @@ h2 {
     width: 320px;
     max-width: 88vw;
     height: 100vh;
-    background-color: #16161f;
-    border-left: 2px solid #352c4d;
+    background-color: #32323d;
+    border-left: 2px solid #625781;
     box-shadow: -10px 0 35px rgba(0, 0, 0, 0.85);
     padding: 20px;
     box-sizing: border-box;
@@ -848,18 +848,18 @@ h2 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #2b2340;
+    border-bottom: 1px solid #77476f;
     padding-bottom: 12px;
 }
 
 .roadmap-header h3 {
     margin: 0;
-    color: #4fc3f7;
+    color: #554a7e;
     font-size: 18px;
 }
 
 .roadmap-close-btn {
-    background: #252532;
+    background: #37374b;
     border: none;
     color: #ffffff;
     font-size: 20px;
@@ -906,7 +906,7 @@ h2 {
 .poll-tag {
     font-size: 11px;
     font-weight: bold;
-    color: #a855f7;
+    color: #291f33;
     letter-spacing: 0.5px;
     margin-bottom: 6px;
 }
@@ -954,7 +954,7 @@ h2 {
 .poll-status {
     margin-top: 8px;
     font-size: 11px;
-    color: #9ca3af;
+    color: #4a525f;
     text-align: center;
     min-height: 14px;
 }

@@ -235,9 +235,9 @@ if (headerEl && siteUpdates.length > 0) {
 const comingSoonConfig = {
     // 1. Edit your upcoming plans list here:
     plannedFeatures: [
-        "🕹️ Ready-to-play Homebrew ROM shelf (Dec 4–5)",
-        "🎭 Tab Cloak & Panic Key button in the navbar",
-        "⭐ Favorites & Recently Played row on the homepage"
+        "Ready-to-play Homebrew ROM shelf (Dec 4–5)",
+        "Tab Cloak & Panic Key button in the navbar",
+        "Favorites & Recently Played row on the homepage"
     ],
 
     // 2. Makes it so i can edit the Yes/No poll question & ID here:
@@ -299,18 +299,77 @@ const comingSoonConfig = {
     document.addEventListener('click', () => panel.classList.remove('open'));
 
     // Yes/No Poll Voting Logic (Saved per pollId in localStorage)
+        // Live Yes/No Poll Voting & Percentage Calculator
+    const namespace = "skippers-arcade-polls";
+    const yesKey = `${comingSoonConfig.pollId}-yes`;
+    const noKey = `${comingSoonConfig.pollId}-no`;
     const storageKey = `skipper_vote_${comingSoonConfig.pollId}`;
+
     const yesBtn = document.getElementById('poll-yes-btn');
     const noBtn = document.getElementById('poll-no-btn');
     const statusText = document.getElementById('poll-status-text');
 
-    function updatePollUI(choice) {
-        if (!choice) return;
-        yesBtn.classList.toggle('selected', choice === 'yes');
-        noBtn.classList.toggle('selected', choice === 'no');
-        statusText.textContent = `You voted: ${choice === 'yes' ? comingSoonConfig.yesLabel : comingSoonConfig.noLabel} (Click to change)`;
+    let yesCount = 0;
+    let noCount = 0;
+
+    function renderPercentages(userChoice) {
+        const total = yesCount + noCount;
+        const yesPct = total === 0 ? 0 : Math.round((yesCount / total) * 100);
+        const noPct = total === 0 ? 0 : 100 - yesPct;
+
+        yesBtn.textContent = `${comingSoonConfig.yesLabel} (${yesPct}%)`;
+        noBtn.textContent = `${comingSoonConfig.noLabel} (${noPct}%)`;
+
+        if (userChoice) {
+            yesBtn.classList.toggle('selected', userChoice === 'yes');
+            noBtn.classList.toggle('selected', userChoice === 'no');
+            statusText.textContent = `Total votes: ${total} • You voted ${userChoice.toUpperCase()}`;
+        } else {
+            statusText.textContent = `Total votes: ${total} • Click to vote!`;
+        }
     }
 
+    // Fetch current global counts when the page opens
+    async function loadLiveVotes() {
+        try {
+            const [resYes, resNo] = await Promise.all([
+                fetch(`https://counterapi.dev{namespace}/${yesKey}/`),
+                fetch(`https://counterapi.dev{namespace}/${noKey}/`)
+            ]);
+            const dataYes = resYes.ok ? await resYes.json() : { count: 0 };
+            const dataNo = resNo.ok ? await resNo.json() : { count: 0 };
+            yesCount = dataYes.count || 0;
+            noCount = dataNo.count || 0;
+        } catch (e) {
+            // Falls back gracefully if a school filter blocks external APIs
+        }
+        renderPercentages(localStorage.getItem(storageKey));
+    }
+
+    async function submitVote(choice) {
+        if (localStorage.getItem(storageKey)) {
+            statusText.textContent = "You already voted on this poll!";
+            return;
+        }
+
+        localStorage.setItem(storageKey, choice);
+        if (choice === 'yes') yesCount++;
+        if (choice === 'no') noCount++;
+        renderPercentages(choice);
+
+        try {
+            const targetKey = choice === 'yes' ? yesKey : noKey;
+            await fetch(`https://counterapi.dev{namespace}/${targetKey}/up`);
+        } catch (e) {}
+    }
+
+    yesBtn.addEventListener('click', () => submitVote('yes'));
+    noBtn.addEventListener('click', () => submitVote('no'));
+
+    loadLiveVotes();
+})();
+
+// End of the voting poll logic.
     // Check if the visitor already voted on this poll
     updatePollUI(localStorage.getItem(storageKey));
 

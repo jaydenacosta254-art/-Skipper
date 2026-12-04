@@ -188,7 +188,9 @@ if (navbar) {
 // Example on how to add new updates to the siteUpdates array
 // Simply add this, "Example update message" to the siteUpdates array
 const siteUpdates = [
-    "Dec 3: Added many new games and fixed some bugs, including the ROM page not loading correctly.",
+    "Dec 4: Added playable ROMs to the ROMs page! (You can now upload your own ROMs or play the ones we have available.)",
+    "Dec 3: Added many new games and fixed some bugs, including the ROM page not loading correctly when you load your file.",
+    "Dec 3: Added a ROMs page where you can upload your own ROMs",
     "Dec 3: Added a popup on the right where you can see what features are coming next.",
     "Dec 3: A new game has been added it is called Drive Mad.",
     "Dec 2:  I've added the ROM games but you have to upload them.",
@@ -241,7 +243,7 @@ if (headerEl && siteUpdates.length > 0) {
 // =========================================================
 const comingSoonConfig = {
     plannedFeatures: [
-        "Ready-to-play Homebrew ROM shelf (Dec 4–5)",
+        "Go to suggestions tab and put in your ideas and if you want put one of the features I mentioned below so I can implement them!",
         "Tab Cloak & Panic Key button in the navbar",
         "Favorites & Recently Played row on the homepage"
     ]

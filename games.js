@@ -245,14 +245,14 @@ const comingSoonConfig = {
 (function buildRoadmapOverlay() {
     const triggerBtn = document.createElement('button');
     triggerBtn.className = 'roadmap-tab-btn';
-    triggerBtn.innerHTML = '🚀 Next Up';
+    triggerBtn.innerHTML = 'Next Up';
     document.body.appendChild(triggerBtn);
 
     const panel = document.createElement('div');
     panel.className = 'roadmap-overlay-panel';
     panel.innerHTML = `
         <div class="roadmap-header">
-            <h3>🚀 What's Coming Next</h3>
+            <h3>What Might be Coming Next</h3>
             <button class="roadmap-close-btn" id="close-roadmap-btn">×</button>
         </div>
         <ul class="roadmap-list" id="roadmap-items-list"></ul>

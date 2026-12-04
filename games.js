@@ -261,7 +261,7 @@ const comingSoonConfig = {
     panel.className = 'roadmap-overlay-panel';
     panel.innerHTML = `
         <div class="roadmap-header">
-            <h3>🚀 What's Coming Next</h3>
+            <h3>What Might Be Coming Next</h3>
             <button class="roadmap-close-btn" id="close-roadmap-btn">×</button>
         </div>
         <ul class="roadmap-list" id="roadmap-items-list"></ul>
@@ -367,5 +367,6 @@ const comingSoonConfig = {
     noBtn.addEventListener('click', () => submitVote('no'));
 
     loadLiveVotes();
+    setInterval(loadLiveVotes, 5000);
 })();
 

@@ -227,3 +227,100 @@ if (headerEl && siteUpdates.length > 0) {
     // Automatically cycles to the next update every 6 seconds
     setInterval(showNextUpdate, 6000);
 }
+
+// =========================================================
+// 4. "COMING SOON" OVERLAY & POLL (EDIT THIS ANYTIME!)
+//             This took me a while to do lol..
+// =========================================================
+const comingSoonConfig = {
+    // 1. Edit your upcoming plans list here:
+    plannedFeatures: [
+        "🕹️ Ready-to-play Homebrew ROM shelf (Dec 4–5)",
+        "🎭 Tab Cloak & Panic Key button in the navbar",
+        "⭐ Favorites & Recently Played row on the homepage"
+    ],
+
+    // 2. Makes it so i can edit the Yes/No poll question & ID here:
+    // (Tip: Change pollId to "poll-2", "poll-3", etc. whenever you make a new poll so everyone can vote again!)
+    pollId: "poll-1",
+    pollQuestion: "I was thinking about adding a Tab Cloak & Panic Key next, Yes or No? This will basicly have a overlay of IXL or smth whenever your teacher is looking at goguardian.",
+    yesLabel: "Yes",
+    noLabel: "No"
+};
+
+// Automatically builds the floating tab & overlay drawer on every page
+(function buildRoadmapOverlay() {
+    // Floating trigger tab pinned to the right edge of the screen
+    const triggerBtn = document.createElement('button');
+    triggerBtn.className = 'roadmap-tab-btn';
+    triggerBtn.innerHTML = 'Next Up';
+    document.body.appendChild(triggerBtn);
+
+    // Overlay panel that slides over everything on the right
+    const panel = document.createElement('div');
+    panel.className = 'roadmap-overlay-panel';
+    panel.innerHTML = `
+        <div class="roadmap-header">
+            <h3>🚀 What's Coming Next</h3>
+            <button class="roadmap-close-btn" id="close-roadmap-btn">×</button>
+        </div>
+        <ul class="roadmap-list" id="roadmap-items-list"></ul>
+        <div class="roadmap-poll-box">
+            <div class="poll-tag">📊 COMMUNITY POLL</div>
+            <p class="poll-question">${comingSoonConfig.pollQuestion}</p>
+            <div class="poll-buttons">
+                <button class="poll-choice-btn yes" id="poll-yes-btn">${comingSoonConfig.yesLabel}</button>
+                <button class="poll-choice-btn no" id="poll-no-btn">${comingSoonConfig.noLabel}</button>
+            </div>
+            <div class="poll-status" id="poll-status-text"></div>
+        </div>
+    `;
+    document.body.appendChild(panel);
+
+    // Fill the planned features list
+    const listEl = document.getElementById('roadmap-items-list');
+    comingSoonConfig.plannedFeatures.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        listEl.appendChild(li);
+    });
+
+    // Open & Close drawer logic
+    triggerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        panel.classList.toggle('open');
+    });
+
+    document.getElementById('close-roadmap-btn').addEventListener('click', () => {
+        panel.classList.remove('open');
+    });
+
+    panel.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', () => panel.classList.remove('open'));
+
+    // Yes/No Poll Voting Logic (Saved per pollId in localStorage)
+    const storageKey = `skipper_vote_${comingSoonConfig.pollId}`;
+    const yesBtn = document.getElementById('poll-yes-btn');
+    const noBtn = document.getElementById('poll-no-btn');
+    const statusText = document.getElementById('poll-status-text');
+
+    function updatePollUI(choice) {
+        if (!choice) return;
+        yesBtn.classList.toggle('selected', choice === 'yes');
+        noBtn.classList.toggle('selected', choice === 'no');
+        statusText.textContent = `You voted: ${choice === 'yes' ? comingSoonConfig.yesLabel : comingSoonConfig.noLabel} (Click to change)`;
+    }
+
+    // Check if the visitor already voted on this poll
+    updatePollUI(localStorage.getItem(storageKey));
+
+    yesBtn.addEventListener('click', () => {
+        localStorage.setItem(storageKey, 'yes');
+        updatePollUI('yes');
+    });
+
+    noBtn.addEventListener('click', () => {
+        localStorage.setItem(storageKey, 'no');
+        updatePollUI('no');
+    });
+})();

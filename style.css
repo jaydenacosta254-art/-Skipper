@@ -792,3 +792,170 @@ h2 {
     padding: 12px 0;
     font-style: italic;
 }
+
+/* Beginning of "Coming Soon" overlay styles */
+
+/* Floating Right-Side "Next Up" Trigger Button */
+.roadmap-tab-btn {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #4fc3f7, #a855f7);
+    color: #121214;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 10px 0 0 10px;
+    cursor: pointer;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.6);
+    z-index: 3999;
+    transition: padding-right 0.2s ease;
+}
+
+.roadmap-tab-btn:hover {
+    padding-right: 15px;
+}
+
+/* Right-Side Overlay Drawer (Covers everything when open) */
+.roadmap-overlay-panel {
+    position: fixed;
+    top: 0;
+    right: -340px; /* Hidden off-screen until clicked */
+    width: 320px;
+    max-width: 88vw;
+    height: 100vh;
+    background-color: #16161f;
+    border-left: 2px solid #352c4d;
+    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.85);
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    z-index: 4000; /* Sits above navbar, games, and popups */
+    transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roadmap-overlay-panel.open {
+    right: 0;
+}
+
+.roadmap-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #2b2340;
+    padding-bottom: 12px;
+}
+
+.roadmap-header h3 {
+    margin: 0;
+    color: #4fc3f7;
+    font-size: 18px;
+}
+
+.roadmap-close-btn {
+    background: #252532;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.roadmap-close-btn:hover {
+    background: #fc2651;
+}
+
+/* Planned Features List */
+.roadmap-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.roadmap-list li {
+    background-color: #1f1f2b;
+    border: 1px solid #2e2e3e;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #e5e7eb;
+    line-height: 1.4;
+}
+
+/* Editable Yes/No Poll Card */
+.roadmap-poll-box {
+    margin-top: auto;
+    background-color: #1d192b;
+    border: 1px solid #4a3b69;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.poll-tag {
+    font-size: 11px;
+    font-weight: bold;
+    color: #a855f7;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.poll-question {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    line-height: 1.4;
+}
+
+.poll-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.poll-choice-btn {
+    flex: 1;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid #352c4d;
+    background-color: #252532;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.poll-choice-btn.yes:hover,
+.poll-choice-btn.yes.selected {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: #0b0b0e;
+}
+
+.poll-choice-btn.no:hover,
+.poll-choice-btn.no.selected {
+    background-color: #fc2651;
+    border-color: #fc2651;
+    color: #ffffff;
+}
+
+.poll-status {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #9ca3af;
+    text-align: center;
+    min-height: 14px;
+}
+/* End of "Coming Soon" overlay styles */

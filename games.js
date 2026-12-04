@@ -182,6 +182,8 @@ if (navbar) {
 // Example on how to add new updates to the siteUpdates array
 // Simply add this, "Example update message" to the siteUpdates array
 const siteUpdates = [
+    "Dec 3: Added many new games and fixed some bugs, including the ROM page not loading correctly.",
+    "Dec 3: Added a popup on the right where you can see what features are coming next.",
     "Dec 3: A new game has been added it is called Drive Mad.",
     "Dec 2:  I've added the ROM games but you have to upload them.",
     "Dec 1: Added a Christmas background color (PLEASE start reccomending stuff I'm starting to run out of ideas!)",
@@ -229,51 +231,31 @@ if (headerEl && siteUpdates.length > 0) {
 }
 
 // =========================================================
-// 4. "COMING SOON" OVERLAY & POLL (EDIT THIS ANYTIME!)
-//             This took me a while to do lol..
+// 4. EASY "COMING SOON" OVERLAY (EDIT THIS ANYTIME!)
 // =========================================================
 const comingSoonConfig = {
-    // 1. Edit your upcoming plans list here:
     plannedFeatures: [
         "Ready-to-play Homebrew ROM shelf (Dec 4–5)",
         "Tab Cloak & Panic Key button in the navbar",
         "Favorites & Recently Played row on the homepage"
-    ],
-
-    // 2. Makes it so i can edit the Yes/No poll question & ID here:
-    // (Tip: Change pollId to "poll-2", "poll-3", etc. whenever you make a new poll so everyone can vote again!)
-    pollId: "poll-1",
-    pollQuestion: "I was thinking about adding a Tab Cloak & Panic Key next, Yes or No? This will basicly have a overlay of IXL or smth whenever your teacher is looking at goguardian.",
-    yesLabel: "Yes",
-    noLabel: "No"
+    ]
 };
 
 // Automatically builds the floating tab & overlay drawer on every page
 (function buildRoadmapOverlay() {
-    // Floating trigger tab pinned to the right edge of the screen
     const triggerBtn = document.createElement('button');
     triggerBtn.className = 'roadmap-tab-btn';
-    triggerBtn.innerHTML = 'Next Up';
+    triggerBtn.innerHTML = '🚀 Next Up';
     document.body.appendChild(triggerBtn);
 
-    // Overlay panel that slides over everything on the right
     const panel = document.createElement('div');
     panel.className = 'roadmap-overlay-panel';
     panel.innerHTML = `
         <div class="roadmap-header">
-            <h3>What Might Be Coming Next</h3>
+            <h3>🚀 What's Coming Next</h3>
             <button class="roadmap-close-btn" id="close-roadmap-btn">×</button>
         </div>
         <ul class="roadmap-list" id="roadmap-items-list"></ul>
-        <div class="roadmap-poll-box">
-            <div class="poll-tag">📊 COMMUNITY POLL</div>
-            <p class="poll-question">${comingSoonConfig.pollQuestion}</p>
-            <div class="poll-buttons">
-                <button class="poll-choice-btn yes" id="poll-yes-btn">${comingSoonConfig.yesLabel}</button>
-                <button class="poll-choice-btn no" id="poll-no-btn">${comingSoonConfig.noLabel}</button>
-            </div>
-            <div class="poll-status" id="poll-status-text"></div>
-        </div>
     `;
     document.body.appendChild(panel);
 
@@ -297,76 +279,5 @@ const comingSoonConfig = {
 
     panel.addEventListener('click', (e) => e.stopPropagation());
     document.addEventListener('click', () => panel.classList.remove('open'));
-
-    // Yes/No Poll Voting Logic (Saved per pollId in localStorage)
-        // Live Yes/No Poll Voting & Percentage Calculator
-    const namespace = "skippers-arcade-polls";
-    const yesKey = `${comingSoonConfig.pollId}-yes`;
-    const noKey = `${comingSoonConfig.pollId}-no`;
-    const storageKey = `skipper_vote_${comingSoonConfig.pollId}`;
-
-    const yesBtn = document.getElementById('poll-yes-btn');
-    const noBtn = document.getElementById('poll-no-btn');
-    const statusText = document.getElementById('poll-status-text');
-
-    let yesCount = 0;
-    let noCount = 0;
-
-    function renderPercentages(userChoice) {
-        const total = yesCount + noCount;
-        const yesPct = total === 0 ? 0 : Math.round((yesCount / total) * 100);
-        const noPct = total === 0 ? 0 : 100 - yesPct;
-
-        yesBtn.textContent = `${comingSoonConfig.yesLabel} (${yesPct}%)`;
-        noBtn.textContent = `${comingSoonConfig.noLabel} (${noPct}%)`;
-
-        if (userChoice) {
-            yesBtn.classList.toggle('selected', userChoice === 'yes');
-            noBtn.classList.toggle('selected', userChoice === 'no');
-            statusText.textContent = `Total votes: ${total} • You voted ${userChoice.toUpperCase()}`;
-        } else {
-            statusText.textContent = `Total votes: ${total} • Click to vote!`;
-        }
-    }
-
-    // Fetch current global counts when the page opens
-    async function loadLiveVotes() {
-        try {
-            const [resYes, resNo] = await Promise.all([
-                fetch(`https://counterapi.dev{namespace}/${yesKey}/`),
-                fetch(`https://counterapi.dev{namespace}/${noKey}/`)
-            ]);
-            const dataYes = resYes.ok ? await resYes.json() : { count: 0 };
-            const dataNo = resNo.ok ? await resNo.json() : { count: 0 };
-            yesCount = dataYes.count || 0;
-            noCount = dataNo.count || 0;
-        } catch (e) {
-            // Falls back gracefully if a school filter blocks external APIs
-        }
-        renderPercentages(localStorage.getItem(storageKey));
-    }
-
-    async function submitVote(choice) {
-        if (localStorage.getItem(storageKey)) {
-            statusText.textContent = "You already voted on this poll!";
-            return;
-        }
-
-        localStorage.setItem(storageKey, choice);
-        if (choice === 'yes') yesCount++;
-        if (choice === 'no') noCount++;
-        renderPercentages(choice);
-
-        try {
-            const targetKey = choice === 'yes' ? yesKey : noKey;
-            await fetch(`https://counterapi.dev{namespace}/${targetKey}/up`);
-        } catch (e) {}
-    }
-
-    yesBtn.addEventListener('click', () => submitVote('yes'));
-    noBtn.addEventListener('click', () => submitVote('no'));
-
-    loadLiveVotes();
-    setInterval(loadLiveVotes, 5000);
 })();
 

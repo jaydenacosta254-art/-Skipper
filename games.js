@@ -21,7 +21,8 @@ const masterGamesList = [
     { name: "Rooftop Snipers", url: "https://jasongamesdev.github.io/rooftop-snipers/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqt9pcXZChvmkzsSYoICD4efSdBWCE-sgr_ZV_QJ3C1A&s=10" },
     { name: "Ragdoll Hit", url: "https://jasongamesdev.github.io/ragdoll-hit/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWT6el1UZ5J7KyAWqVy1GGtxZhaxgNYfREVx-nZM6oxg&s=10" },
     { name: "Infinite Craft", url: "https://infinite-craft.org/infinite-craft/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU3tfEc8_wzwHrcuKtP9Dl1OLTzlcN1-IE6Y0aHYe36A&s" },
-
+    { name: "Rocket Goal", url: "https://rocketgoal.io/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrVLNE9tPWzfFcWfsBsJ0cFTmjr_eHChqOwREN9RBM3Q&s" },
+    { name: "Boxity.io", url: "https://bloxity.io/mini?czyExpClientOptable4=enabled&czyExpClientAdsDummyAA50=disabled&czyExpClientLiveIntent=enabled&czyExpClientAmazonBidRoute_2=prebid&czyExpClientBidBasedPriceFloor_CZY_21335=highest&czyExpClientAdsHolidayMode_CZY_21360=enabled&czyExpClientAdmiral_2=disabled&czyExpClientAdXFloor_1_CZY_20844=1.2&czyExpClientAutoRefreshIngameBanners=enabled&czyExpClientVerticalVideoSize_CZY_22165=disabled&czyExpClientMoreInGameBannerSizes_CZY_17692=enabled&czyExpClientBannerMinTimeInView_CZY_22047=enabled&czyExpClientGoogleH5Us_CZY_22096=enabled&czyExpClientGoogleH5IosSafari_CZY_22096=disabled&czyExpDisableInterstitialsFirst12h_CZY_18471=disabled&czyExpClientArtworkAbTesting_CZY_20701=enabled&czyExpModelApiTraffic_CZY_21907=enabled&czyExpClientDomainProbe_CZY_21425=enabled&czyExpClientInAppPurchaseAlternativeBillingAndroidValidToken=disabled&czyExpClientFrameGateAndroid=disabled&czyExpClientHappyTimeFullscreen_CZY_21067=enabled&czyExpClientConfirmLeaveGame=enabled&czyExpClientLbRankProgress_CZY_21923=enabled&czyExpClientInAppPurchaseWithGoogleBillingViaLegacyInterception=enabled&czyExpIncreasedLeaderboardProminance=enabled&czyExpClientModel=V10_history_v9_1w_C&czyExpClientModelRecommended=V10_history_v9_1w_C&czyExpClientModelGamePage=knn_v5_expl_cpu_fallback&czyExpClientInAppPurchaseAlternativeBillingAndroid=enabled&czyExpClientInAppPurchaseAlternativeBillingIOSUS=enabled", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9Sgv5CiudPcTw6Yqgl6OtzkY2dpc1etaPLadBYsR3jUnCI1SJfVAK1jgM8NoK_MvyzPW_A5XXlaeO4TwSSwI-7DalTWcm3vTHjA0EVwb3hA&s=10" },
 ];
 
 
@@ -188,6 +189,7 @@ if (navbar) {
 // Example on how to add new updates to the siteUpdates array
 // Simply add this, "Example update message" to the siteUpdates array
 const siteUpdates = [
+    "Dec 4: Added some low budget christmas images..",
     "Dec 4: Added playable ROMs to the ROMs page! (You can now upload your own ROMs or play the ones we have available.)",
     "Dec 3: Added many new games and fixed some bugs, including the ROM page not loading correctly when you load your file.",
     "Dec 3: Added a ROMs page where you can upload your own ROMs",

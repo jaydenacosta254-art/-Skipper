@@ -26,7 +26,7 @@ const masterGamesList = [
     { name: "Baseball Bros", url: "https://nealfun.app/game/baseball-bros/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO3ZdWfvO3teCcROxj6i47B9lc0N2mrVdD0kGa1Q6_uw&s=10" },
     { name: "Basketball random", url: "https://coolgamesfree.org/game/basket-random/index.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmh4UmZ9P_27W4q5TP71tSuhAWEuOvSS1QTxMLU0g3XQ&s=10" },
     { name: "FNAF", url: "https://fivenightsatfreddysgame.io/play/five-nights-at-freddys/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-6xfv4ooIaiMEUm8MMVmAqOCwklQMA_QyhHSd1md9HRVSDCKpPek13Xqn&s=10"},
-    { name: "Hotline Miami", url: "https://gnhustgames.org/class-72/hotline-miami/", image: "/_vercel/image?url=https%3A%2F%2Fpub-c77eb84ebd5c408aa81bb7f3302cac57.r2.dev%2Fattached_assets%2Fgame_icons%2FHotline%2520Miami%2520Logo.webp&w=256&q=72" },
+    { name: "Hotline Miami", url: "https://gnhustgames.org/class-72/hotline-miami/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1TfsEuezPJ5CCZeJZfJd5ItpwJ3EAcjSuW0wA7-U6XQ&s=10" },
     { name: "Ducklife 1", url: "https://www.hoodamath.com/mobile/games/duck-life/game.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQngyOzsNlEGSRwuQjWOlw8KoWP9VZDAovN-r2yvZ5jSQ&s=10" },
     { name: "Ducklife 2", url: "https://www.onlinegames.io/games/2024/wix/duck-life-2/index.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsw3UUvTqXICx8HoLjaWrMtm6ZkgL39XYc5AAoNsDx9Q&s=10" },
     { name: "Ducklife 3", url: "https://www.hoodamath.com/mobile/games/duck-life-3-evolution/game.html?nocheckorient=1", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBM5fEGiVxRqbyLi5UDkfNH7CLmJip3nk7GyuVyi_KqQ&s=10" },

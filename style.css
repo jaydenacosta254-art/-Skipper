@@ -437,6 +437,29 @@ h2 {
     z-index: 2;
 }
 
+/* Unmute Button for Secret Video Loading Screen */
+.gta-unmute-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background-color: rgba(17, 21, 33, 0.85);
+    color: #ffffff;
+    border: 1px solid #4fc3f7;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 3;
+    transition: all 0.2s ease;
+}
+
+.gta-unmute-btn:hover {
+    background-color: #4fc3f7;
+    color: #121214;
+}
+
+
 /* Bottom GTA Loading Text & Progress Bar */
 .gta-bottom-hud {
     position: relative;

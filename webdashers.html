@@ -37,11 +37,14 @@
         <div class="game-stage" id="main-stage">
             <div class="game-frame-container" id="frame-container">
                 <!-- GTA-Style Loading Overlay -->
+                                <!-- GTA-Style Loading Overlay -->
                 <div class="gta-loader" id="gta-loader">
                     <img src="loading1.png" alt="Loading Art" class="gta-bg-img" id="gta-bg-img">
+                    <video src="skipper-secret.mp4" class="gta-bg-img" id="gta-bg-video" muted loop playsinline style="display: none;"></video>
                     <div class="gta-vignette"></div>
 
                     <div class="gta-secret-tag" id="gta-secret-tag">★ SECRET LOADING SCREEN ★</div>
+                    <button type="button" class="gta-unmute-btn" id="gta-unmute-btn" style="display: none;">🔇 Unmute Beat</button>
 
                     <div class="gta-bottom-hud">
                         <div class="gta-tip-box">
@@ -54,8 +57,6 @@
                     </div>
                 </div>
 
-                <iframe src="" id="game-iframe" allow="fullscreen" allowfullscreen></iframe>
-            </div>
 
             <div class="controls-panel">
                 <button class="control-btn" id="theater-toggle">Theater Mode</button>
@@ -95,19 +96,17 @@
             rightSidebar.appendChild(miniCard);
         });
 
-                // ==========================================
-        // GTA LOADING SCREEN SETTINGS (EDIT IMAGES HERE)
+                  // ==========================================
+        // GTA LOADING SCREEN SETTINGS (IMAGES + SECRET VIDEO)
         // ==========================================
-        // Use "loading.png" use the number next after your last loading image for the next loading image. 
-        // Ex: "loading3.png", "loading4.png"
         const normalLoadingPics = [
             "loading1.png",
             "loading2.png",
             "loading3.png",
-            "loading4.png",
+            "loading4.png"
         ];
-        const secretLoadingPic = "secret-loading.png";
-        const secretChance = 0.0; // 0% chance to trigger the secret loading screen (raise the .0 higher to increase the chance)
+        const secretLoadingVideo = "skipper-secret.mp4";
+        const secretChance = 1.00; // 0.15 = 15% chance (change to 1.0 to test right away, 0.0 to disable)
 
         const loadingTips = [
             "TIP: Press the Fullscreen button below for the best experience.",
@@ -118,12 +117,21 @@
 
         const gtaLoader = document.getElementById('gta-loader');
         const gtaBgImg = document.getElementById('gta-bg-img');
+        const gtaBgVideo = document.getElementById('gta-bg-video');
         const gtaSecretTag = document.getElementById('gta-secret-tag');
+        const gtaUnmuteBtn = document.getElementById('gta-unmute-btn');
         const gtaGameLabel = document.getElementById('gta-game-label');
         const gtaTipText = document.getElementById('gta-tip-text');
         const gtaBarFill = document.getElementById('gta-bar-fill');
 
         let loadTimer = null;
+
+        // Lets players unmute the beat when the secret video plays
+        gtaUnmuteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            gtaBgVideo.muted = !gtaBgVideo.muted;
+            gtaUnmuteBtn.textContent = gtaBgVideo.muted ? '🔇 Unmute Beat' : '🔊 Mute Beat';
+        });
 
         function playGtaLoadingScreen(gameName) {
             clearTimeout(loadTimer);
@@ -134,21 +142,35 @@
             gtaBarFill.style.transition = 'none';
             gtaBarFill.style.width = '0%';
 
-            // Restart the slow GTA camera pan/zoom animation
-            gtaBgImg.classList.remove('ken-burns');
-            void gtaBgImg.offsetWidth; // Forces browser to restart animation
-            gtaBgImg.classList.add('ken-burns');
+            // Stop and reset video before rolling
+            gtaBgVideo.pause();
+            gtaBgVideo.currentTime = 0;
 
-            // Roll the dice for the Secret Loading Screen!
+            // Roll the dice for the Secret Video Loading Screen!
             const isSecret = Math.random() < secretChance;
             if (isSecret) {
-                gtaBgImg.src = secretLoadingPic;
+                gtaBgImg.style.display = 'none';
+                gtaBgVideo.style.display = 'block';
+                gtaBgVideo.src = secretLoadingVideo;
+                gtaBgVideo.play().catch(() => {});
+
                 gtaSecretTag.style.display = 'block';
-                gtaTipText.textContent = "🔥 RARE SCREEN UNLOCKED: You found the secret loading screen!";
+                gtaUnmuteBtn.style.display = 'block';
+                gtaUnmuteBtn.textContent = gtaBgVideo.muted ? 'Unmute' : 'Mute';
+                gtaTipText.textContent = "RARE SCREEN UNLOCKED: THE Skippers Arcade..";
             } else {
+                gtaBgVideo.style.display = 'none';
+                gtaBgImg.style.display = 'block';
+
+                // Restart slow zoom-in on normal picture
+                gtaBgImg.classList.remove('ken-burns');
+                void gtaBgImg.offsetWidth;
+                gtaBgImg.classList.add('ken-burns');
+
                 const randomPic = normalLoadingPics[Math.floor(Math.random() * normalLoadingPics.length)];
                 gtaBgImg.src = randomPic;
                 gtaSecretTag.style.display = 'none';
+                gtaUnmuteBtn.style.display = 'none';
                 gtaTipText.textContent = loadingTips[Math.floor(Math.random() * loadingTips.length)];
             }
 
@@ -165,12 +187,12 @@
                 gtaLoader.classList.add('fade-out');
                 setTimeout(() => {
                     gtaLoader.style.display = 'none';
+                    gtaBgVideo.pause();
                 }, 600);
             }, 5000);
         }
 
         function launchGame(gameUrl, gameName = "") {
-            // Find the game's display name from masterGamesList if not passed directly
             if (!gameName && typeof masterGamesList !== 'undefined') {
                 const found = masterGamesList.find(g => g.url === gameUrl);
                 if (found) gameName = found.name;
@@ -178,6 +200,7 @@
             playGtaLoadingScreen(gameName);
             mainIframe.src = gameUrl;
         }
+
         // Trigger the loading screen as soon as a player opens any game page
         const urlParameters = new URLSearchParams(window.location.search);
         const targetGameUrl = urlParameters.get('game');
@@ -186,8 +209,6 @@
         } else {
             launchGame("https://github.io", "Web Dashers");
         }
-        // End of gta loading screen logic
-
 
         const theaterBtn = document.getElementById('theater-toggle');
         const fullscreenBtn = document.getElementById('fullscreen-toggle');
@@ -195,14 +216,16 @@
         const leftSpacer = document.querySelector('.left-spacer');
         const frameContainer = document.getElementById('frame-container');
 
-        theaterBtn.addEventListener('click', () => {
+        theaterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
             rightRail.classList.toggle('hide-sidebar');
             if (leftSpacer) leftSpacer.classList.toggle('hide-sidebar');
             frameContainer.classList.toggle('theater-grow');
             theaterBtn.textContent = frameContainer.classList.contains('theater-grow') ? 'Normal View' : 'Theater Mode';
         });
 
-        fullscreenBtn.addEventListener('click', () => {
+        fullscreenBtn.addEventListener('click', (e) => {
+            e.preventDefault();
             if (!document.fullscreenElement) {
                 frameContainer.requestFullscreen().catch(err => alert(`Fullscreen error: ${err.message}`));
             } else {
@@ -210,6 +233,7 @@
             }
         });
     </script>
+
 
 </body>
 </html>

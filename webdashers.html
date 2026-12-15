@@ -100,7 +100,7 @@
             rightSidebar.appendChild(miniCard);
         });
 
-                  // =========================================
+        // =========================================
         // GTA LOADING SCREEN SETTINGS (IMAGES + SECRET VIDEO)
         // ==========================================
         const normalLoadingPics = [
@@ -150,13 +150,44 @@
             gtaBgVideo.pause();
             gtaBgVideo.currentTime = 0;
 
+            const startLoadingSequence = (totalDurationMs) => {
+                const barDurationSec = Math.max(0.5, (totalDurationMs - 400) / 1000);
+
+                // Animate progress bar smoothly
+                requestAnimationFrame(() => {
+                    gtaBarFill.style.transition = `width ${barDurationSec}s cubic-bezier(0.22, 1, 0.36, 1)`;
+                    gtaBarFill.style.width = '100%';
+                });
+
+                // Fade out the loading screen once the bar finishes
+                loadTimer = setTimeout(() => {
+                    gtaLoader.classList.add('fade-out');
+                    setTimeout(() => {
+                        gtaLoader.style.display = 'none';
+                        gtaBgVideo.pause();
+                    }, 600);
+                }, totalDurationMs);
+            };
+
             // Roll the dice for the Secret Video Loading Screen!
             const isSecret = Math.random() < secretChance;
             if (isSecret) {
                 gtaBgImg.style.display = 'none';
                 gtaBgVideo.style.display = 'block';
+                gtaBgVideo.loop = false;
+
+                gtaBgVideo.onloadedmetadata = () => {
+                    const videoDurationMs = gtaBgVideo.duration * 1000;
+                    gtaBgVideo.play().catch(() => {});
+                    startLoadingSequence(videoDurationMs);
+                };
+
+                gtaBgVideo.onerror = () => {
+                    startLoadingSequence(5000);
+                };
+
                 gtaBgVideo.src = secretLoadingVideo;
-                gtaBgVideo.play().catch(() => {});
+                gtaBgVideo.load();
 
                 gtaSecretTag.style.display = 'block';
                 gtaUnmuteBtn.style.display = 'block';
@@ -176,24 +207,11 @@
                 gtaSecretTag.style.display = 'none';
                 gtaUnmuteBtn.style.display = 'none';
                 gtaTipText.textContent = loadingTips[Math.floor(Math.random() * loadingTips.length)];
+
+                startLoadingSequence(5000);
             }
 
             gtaGameLabel.textContent = gameName ? `LOADING ${gameName.toUpperCase()}...` : "LOADING ARCADE...";
-
-            // Animate progress bar smoothly over 4.6 seconds
-            requestAnimationFrame(() => {
-                gtaBarFill.style.transition = 'width 4.6s cubic-bezier(0.22, 1, 0.36, 1)';
-                gtaBarFill.style.width = '100%';
-            });
-
-            // Fade out the loading screen once the bar finishes
-            loadTimer = setTimeout(() => {
-                gtaLoader.classList.add('fade-out');
-                setTimeout(() => {
-                    gtaLoader.style.display = 'none';
-                    gtaBgVideo.pause();
-                }, 600);
-            }, 5000);
         }
 
         function launchGame(gameUrl, gameName = "") {

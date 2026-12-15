@@ -27,17 +27,16 @@
 </header>
 
 
-    <!-- Updated Arcade Layout -->
-        <div class="arcade-layout">
+       <!-- Updated Arcade Layout -->
+    <div class="arcade-layout">
 
         <!-- Empty Spacer on the Left (Balances the right sidebar so the game stays dead-center) -->
         <div class="left-spacer"></div>
 
-               <!-- Center Game Stage -->
+        <!-- Center Game Stage -->
         <div class="game-stage" id="main-stage">
             <div class="game-frame-container" id="frame-container">
                 <!-- GTA-Style Loading Overlay -->
-                                <!-- GTA-Style Loading Overlay -->
                 <div class="gta-loader" id="gta-loader">
                     <img src="loading1.png" alt="Loading Art" class="gta-bg-img" id="gta-bg-img">
                     <video src="skipper-secret.mp4" class="gta-bg-img" id="gta-bg-video" muted loop playsinline style="display: none;"></video>
@@ -57,7 +56,11 @@
                     </div>
                 </div>
 
+                <!-- Game Screen Iframe -->
+                <iframe src="" id="game-iframe" allow="fullscreen" allowfullscreen></iframe>
+            </div>
 
+            <!-- Controls Panel (Sits OUTSIDE #frame-container) -->
             <div class="controls-panel">
                 <button class="control-btn" id="theater-toggle">Theater Mode</button>
                 <button class="control-btn" id="fullscreen-toggle">Fullscreen</button>
@@ -70,6 +73,7 @@
         </div>
 
     </div>
+
 
 
    

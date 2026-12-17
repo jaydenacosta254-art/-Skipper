@@ -33,7 +33,8 @@ const masterGamesList = [
     { name: "Ducklife 4", url: "https://www.onlinegames.io/games/2024/wix/duck-life-4/index.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmyVOQ7creLS2J_KKE9Lw-V78SCbnC9Iu3izcc68ZqSQ&s=10" },
     { name: "Thorns and Balloons", url: "https://thornandballoons.com/game/index.html", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhdwbx7XD7xvoLH5BOjUdupv3Jugk4Lfn1uJwG6ZBLIw&s=10" },
     { name: "Geo Guessr", url: "https://openguessr.com/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgFSTYb03pN53rHa5JZSN95ZduADWusSLeyn7VNwv79w&s=10" },
-
+    { name: "Bendy and the Ink Machine", url: "https://gnhustgames.org/class-70/bendy/", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV43ZA_MLr4Yf1X-XhBSqD0s5oPInVrkQYWNFT5khFKZgKCrzF8CD_dgVhihbXyehh2MNleIeyK_vG2GEGpGpfo7NG14-9yn7EbwNzZw&s=10" },
+    
 ];
 
 
